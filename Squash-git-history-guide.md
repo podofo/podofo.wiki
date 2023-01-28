@@ -26,7 +26,7 @@ Date:   Sat Jan 28 14:07:47 2023 +0100
     Initial commit
 ```
 
-Suppose you want to squash last couple of commits and reuse the same commit message of "2". You can do:
+Suppose you want to squash last couple of commits and reuse the same commit message of "First useful commit". You can do:
 
 ```
 git reset --soft e7f95d30023ed2954cdd8a7b9d41d70af2651396~1
