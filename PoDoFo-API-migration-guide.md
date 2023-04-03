@@ -1,4 +1,4 @@
-WIP
+## 0.9.8 -> 0.10.0
 
 - Renamed `PdfVecObjects` ->` PdfIndirectObjectList`
 - Renamed `PdfFontCache` -> `PdfFontManager`
@@ -12,7 +12,6 @@ WIP
 - Renamed `PdfOutputStream` -> `OutputStream`
 - Merged `InputDevice`/`OutputDevice` into `StreamDevice`
 - Renamed `PdfDocument::GetNameTree()` -> `GetNames()`
-- 
 - `PdfArray::FindAt()` now returns ref
 - `PdfDocument::GetFontCache()` -> `PdfDocument::GetFonts()`
 - `PdfPage::GetAnnot()` and annotations methods are removed. Use `PdfPage::GetAnnots()` instead
@@ -20,4 +19,5 @@ WIP
 - `PdfXObject`, is now an abstract class. Refer to `PdfXObjectForm`
 - To create a `PdfXObjectForm`, use PdfDocument::CreateXObjectForm()`
 - Renamed `PdfImage::GetFilteredCopy()` -> `PdfImage::GetDecodedCopy()`
+- `PdfObject::GetIndirectKey()` like methods removed. Use `PdfObject::TryGetDictionary(dict)` and `PdfDictionary` methods instead
 
