@@ -1,6 +1,6 @@
 ## 0.9.8 -> 0.10.0
 
-The following is an incomplete list of 0.9.8 -> 0.10.0 API modifications.
+The following is an incomplete list of 0.9.8 -> 0.10.0 API modifications. Feel free to suggest improvements in the ML or in a GitHub issue.
 
 - Renamed `PdfVecObjects` ->` PdfIndirectObjectList`
 - Renamed `PdfFontCache` -> `PdfFontManager`
@@ -28,3 +28,5 @@ The following is an incomplete list of 0.9.8 -> 0.10.0 API modifications.
 - `PdfSignOutputDevice` removed, use `PoDoFo::SignDocument()` instead
 - `PdfDate::PdfDate()` now creates an epoch date. Use `PdfDate::LocalNow()` `PdfDate::UtcNow()`.
 `PdfDate::PdfDate(str)` is moved to `PdfDate::Parse(str)`
+- `PdfFontMetrics::GetStringWidth()` -> `PdfFont::GetStringLength(state)`, `PdfFontMetrics::GetGlyphWidth()` -> `PdfFont::GetCharLength()` with state filled with `FontSize`
+- `PdfFont::SetFontSize()` removed. See functions in `PdfFont` that accepts `PdfTextState`. `PdfFont::SetBold()`, `PdfFont::SetItalic()` removed as they were no sense. Font style now is read-only and can be read from `PdfFontMetrics::GetFontStyle()`
