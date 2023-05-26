@@ -23,6 +23,10 @@ The following is an incomplete list of 0.9.8 -> 0.10.0 API modifications. Feel f
 - `PdfWriteFlags` are now internal use, use `PdfSaveOptions` instead
 - `PdfXObject`, is now an abstract class. Refer to `PdfXObjectForm`
 - To create a `PdfXObjectForm`, use PdfDocument::CreateXObjectForm()`
+- `PdfAnnotation`, is now an abstract class. Refer to the full new hierarchy (`PdfAnnotationWidget`, `PdfAnnotationLink`, ...)
+- Renamed `PdfSignatureField` -> `PdfSignature`
+- Renamed `PdfTextField` -> `PdfTextBox`
+- Renamed `PdfListField` -> `PdfChoiceField`
 - Renamed `PdfImage::GetFilteredCopy()` -> `PdfImage::GetDecodedCopy()`
 - `PdfObject::GetIndirectKey()` like methods removed. Use `PdfObject::TryGetDictionary(dict)` and `PdfDictionary` methods instead
 - `PdfSignOutputDevice` removed, use `PoDoFo::SignDocument()` instead
