@@ -1,7 +1,12 @@
+## 0.10.0 -> 0.10.1
+- `PdfParser::TakeEncrypt()` -> `PdfParser::GetEncrypt()` which now returns `std::shared_ptr`. This change was needed to address a vulnerability concern in #70. Although public, This method is considered to be infrastructural and not called often outside of PoDofo.
+
 ## 0.9.8 -> 0.10.0
 
 The following is an incomplete list of 0.9.8 -> 0.10.0 API modifications. Feel free to suggest improvements in the ML or in a GitHub issue.
 
+- Removed all `pdf_int*` types and moved to standard `int*_t` types;
+- Removed `pdf_long` and all usages converted to either `size_t` and `ssize_t`;
 - Renamed `PdfVecObjects` ->` PdfIndirectObjectList`
 - Renamed `PdfFontCache` -> `PdfFontManager`
 - Renamed `PdfNamesTree` -> `PdfNameTree`
