@@ -1,5 +1,6 @@
 ## 0.10.0 -> 0.10.1
-- `PdfParser::TakeEncrypt()` -> `PdfParser::GetEncrypt()` which now returns `std::shared_ptr`. This change was needed to address a vulnerability concern in #70. Although public, This method is considered to be infrastructural and not called often outside of PoDofo.
+- `PdfParser::TakeEncrypt()` -> `PdfParser::GetEncrypt()` which now returns `std::shared_ptr`. This change was needed to address a vulnerability concern in #70. Although public, This method is considered to be infrastructural and not called often outside of PoDofo;
+- `PdfPageTreeCache` was removed. Also this class was infrastructural and probably not used outside of PoDofo.
 
 ## 0.9.8 -> 0.10.0
 
@@ -10,9 +11,7 @@ The following is an incomplete list of 0.9.8 -> 0.10.0 API modifications. Feel f
 - Renamed `PdfVecObjects` ->` PdfIndirectObjectList`
 - Renamed `PdfFontCache` -> `PdfFontManager`
 - Renamed `PdfNamesTree` -> `PdfNameTree`
-- Renamed `PdfPagesTree` -> `PdfPageTree`
 - Renamed `PdfPagesTree` -> `PdfPageCollection`
-- Renamed `PdfPagesTreeCache` -> `PdfPageTreeCache`
 - Renamed `PdfInputDevice` -> `InputDevice`
 - Renamed `PdfOutputDevice` -> `OutputDevice`
 - Renamed `PdfInputStream` -> `InputStream`
