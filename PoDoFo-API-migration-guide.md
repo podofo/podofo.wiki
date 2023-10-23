@@ -1,3 +1,6 @@
+# 0.11.0 -> 0.10.1
+- Removed PdfFontMetricsFreetype::FromBuffer()
+
 ## 0.10.0 -> 0.10.1
 - `PdfParser::TakeEncrypt()` -> `PdfParser::GetEncrypt()` which now returns `std::shared_ptr`. This change was needed to address a vulnerability concern in #70. Although public, This method is considered to be infrastructural and not called often outside of PoDofo;
 - `PdfPageTreeCache` was removed. Also this class was infrastructural and probably not used outside of PoDofo.
@@ -38,3 +41,4 @@ The following is an incomplete list of 0.9.8 -> 0.10.0 API modifications. Feel f
 `PdfDate::PdfDate(str)` is moved to `PdfDate::Parse(str)`
 - `PdfFontMetrics::GetStringWidth()` -> `PdfFont::GetStringLength(state)`, `PdfFontMetrics::GetGlyphWidth()` -> `PdfFont::GetCharLength()` with state filled with `FontSize`
 - `PdfFont::SetFontSize()` removed. See functions in `PdfFont` that accepts `PdfTextState`. `PdfFont::SetBold()`, `PdfFont::SetItalic()` removed as they were no sense. Font style now is read-only and can be read from `PdfFontMetrics::GetFontStyle()`
+- `PdfTable`: Removed as providing formatting features that are too high level for the scope of PoDoFo
