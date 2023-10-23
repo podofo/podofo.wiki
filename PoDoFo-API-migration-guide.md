@@ -1,4 +1,4 @@
-# 0.11.0 -> 0.10.1
+## 0.11.0 -> 0.10.1
 - Removed PdfFontMetricsFreetype::FromBuffer()
 
 ## 0.10.0 -> 0.10.1
