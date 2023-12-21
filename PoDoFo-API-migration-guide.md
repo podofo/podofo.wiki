@@ -1,5 +1,6 @@
 ## 0.11.0 -> 0.10.1
 - Removed PdfFontMetricsFreetype::FromBuffer()
+- Removed PdfFontTrueTypeSubset: it's an implementation detail and not to be exposed in the public API
 
 ## 0.10.0 -> 0.10.1
 - `PdfParser::TakeEncrypt()` -> `PdfParser::GetEncrypt()` which now returns `std::shared_ptr`. This change was needed to address a vulnerability concern in #70. Although public, This method is considered to be infrastructural and not called often outside of PoDofo;
