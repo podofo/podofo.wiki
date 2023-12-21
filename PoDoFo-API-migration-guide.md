@@ -1,4 +1,4 @@
-## 0.11.0 -> 0.10.1
+## 0.10.1 -> 0.11.0
 - Removed PdfFontMetricsFreetype::FromBuffer()
 - Removed PdfFontTrueTypeSubset: it's an implementation detail and not to be exposed in the public API
 
