@@ -1,5 +1,6 @@
 ## 0.10.1 -> 0.11.0
 - Removed PdfFontMetricsFreetype::FromBuffer()
+- Make PdfFontMetricsFreetype::FromMetrics() private (it's really an internal method)
 - Removed PdfFontTrueTypeSubset: it's an implementation detail and not to be exposed in the public API
 - `PdfFilespec`:
     * Removed public constructors, moved construction to `PdfDocument::CreateFilespec()`;
