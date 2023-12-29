@@ -1,6 +1,27 @@
 ## 0.10.1 -> 0.11.0
 - Removed PdfFontMetricsFreetype::FromBuffer()
 - Removed PdfFontTrueTypeSubset: it's an implementation detail and not to be exposed in the public API
+- `PdfFilespec`:
+    * Removed public constructors, moved construction to `PdfDocument::CreateFilespec()`;
+    * Moved setters to public methods instead of construction parameters. By default now just the `/UF` entry is set.
+- `PdfDestination`:
+    * Removed public constructors, moved construction to `PdfDocument::CreateDestination()`;
+- `PdfAction`:
+    * Removed public constructors, moved construction to `PdfDocument::CreateAction()`;
+- `PdfOutlineItem`, `PdfOutlines`:
+    * Removed public constructors, they are now construct privately only;
+    * Removed `GetTextColorRed()`, `GetTextColorGreen()`, `GetTextColorBlue()`, added `GetTextColor()` that returns `PdfColor`
+    * `SetTextColor()` now takes a `PdfColor`;
+    * Setting/Getting destination now uses `nullable<PdfDestination&>`;
+    * Setting/Getting action now uses `nullable<PdfAction&>`;
+    * `InsertChild` is now private only.
+- `PdfAnnotationActionBase`:
+    * Setting/Getting action now uses `nullable<PdfAction&>`.
+- `PdfAnnotationLink`:
+    * Setting/Getting destination now uses `nullable<PdfDestination&>`.
+- `PdfAnnotationFileAttachment`:
+    * Setting/Getting filespec now uses `nullable<PdfFilespec&>`.
+
 
 ## 0.10.0 -> 0.10.1
 - `PdfParser::TakeEncrypt()` -> `PdfParser::GetEncrypt()` which now returns `std::shared_ptr`. This change was needed to address a vulnerability concern in #70. Although public, This method is considered to be infrastructural and not called often outside of PoDofo;
