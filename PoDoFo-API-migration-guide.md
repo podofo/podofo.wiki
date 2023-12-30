@@ -8,6 +8,8 @@
 - `PdfDestination`:
     * Removed public constructors, moved construction to `PdfDocument::CreateDestination()`;
 - `PdfAction`:
+    * Reworked hierarchy, create `PdfActionURI`, `PdfActionJavascript` and so on classes. Moved URI, script accessors
+      to respective classes
     * Removed public constructors, moved construction to `PdfDocument::CreateAction()`;
 - `PdfOutlineItem`, `PdfOutlines`:
     * Removed public constructors, they are now construct privately only;
@@ -22,7 +24,6 @@
     * Setting/Getting destination now uses `nullable<PdfDestination&>`.
 - `PdfAnnotationFileAttachment`:
     * Setting/Getting filespec now uses `nullable<PdfFilespec&>`.
-
 
 ## 0.10.0 -> 0.10.1
 - `PdfParser::TakeEncrypt()` -> `PdfParser::GetEncrypt()` which now returns `std::shared_ptr`. This change was needed to address a vulnerability concern in #70. Although public, This method is considered to be infrastructural and not called often outside of PoDofo;
