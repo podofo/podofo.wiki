@@ -66,4 +66,4 @@ The following is an incomplete list of 0.9.8 -> 0.10.0 API modifications. Feel f
 - `PdfFontMetrics::GetStringWidth()` -> `PdfFont::GetStringLength(state)`, `PdfFontMetrics::GetGlyphWidth()` -> `PdfFont::GetCharLength()` with state filled with `FontSize`
 - `PdfFont::SetFontSize()` removed. See functions in `PdfFont` that accepts `PdfTextState`. `PdfFont::SetBold()`, `PdfFont::SetItalic()` removed as they were no sense. Font style now is read-only and can be read from `PdfFontMetrics::GetFontStyle()`
 - `PdfTable`: Removed as providing formatting features that are too high level for the scope of PoDoFo
-- `PdfDocument::Clear`: Removed, reintroduced in >0.10
+- `PdfDocument::Clear()`: Removed, reintroduced in >0.10 as `PdfDocument::Reset()`
