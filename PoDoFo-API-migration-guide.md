@@ -24,6 +24,8 @@
     * Setting/Getting destination now uses `nullable<PdfDestination&>`.
 - `PdfAnnotationFileAttachment`:
     * Setting/Getting filespec now uses `nullable<PdfFilespec&>`.
+- `PdfRef`, `PdfXRefStream`: Make the constructor internal
+- `PdfSignature::PrepareForSigning()`: Make it internal
 
 ## 0.10.0 -> 0.10.1
 - `PdfParser::TakeEncrypt()` -> `PdfParser::GetEncrypt()` which now returns `std::shared_ptr`. This change was needed to address a vulnerability concern in #70. Although public, This method is considered to be infrastructural and not called often outside of PoDofo;
