@@ -3,29 +3,45 @@
 - Make PdfFontMetricsFreetype::FromMetrics() private (it's really an internal method)
 - Removed PdfFontTrueTypeSubset: it's an implementation detail and not to be exposed in the public API
 - `PdfFilespec`:
-    * Removed public constructors, moved construction to `PdfDocument::CreateFilespec()`;
-    * Moved setters to public methods instead of construction parameters. By default now just the `/UF` entry is set.
+    * Removed public constructors, moved construction to `PdfDocument::CreateFilespec()`
+    * Moved setters to public methods instead of construction parameters. By default now just the `/UF` entry is set
 - `PdfDestination`:
-    * Removed public constructors, moved construction to `PdfDocument::CreateDestination()`;
+    * Removed public constructors, moved construction to `PdfDocument::CreateDestination()`
 - `PdfAction`:
     * Reworked hierarchy, create `PdfActionURI`, `PdfActionJavascript` and so on classes. Moved URI, script accessors
       to respective classes
-    * Removed public constructors, moved construction to `PdfDocument::CreateAction()`;
+    * Removed public constructors, moved construction to `PdfDocument::CreateAction()`
 - `PdfOutlineItem`, `PdfOutlines`:
-    * Removed public constructors, they are now construct privately only;
+    * Removed public constructors, they are now construct privately only
     * Removed `GetTextColorRed()`, `GetTextColorGreen()`, `GetTextColorBlue()`, added `GetTextColor()` that returns `PdfColor`
-    * `SetTextColor()` now takes a `PdfColor`;
-    * Setting/Getting destination now uses `nullable<PdfDestination&>`;
-    * Setting/Getting action now uses `nullable<PdfAction&>`;
-    * `InsertChild` is now private only.
+    * `SetTextColor()` now takes a `PdfColor`
+    * Setting/Getting destination now uses `nullable<PdfDestination&>`
+    * Setting/Getting action now uses `nullable<PdfAction&>`
+    * `InsertChild` is now private only
 - `PdfAnnotationActionBase`:
-    * Setting/Getting action now uses `nullable<PdfAction&>`.
+    * Setting/Getting action now uses `nullable<PdfAction&>`
 - `PdfAnnotationLink`:
-    * Setting/Getting destination now uses `nullable<PdfDestination&>`.
+    * Setting/Getting destination now uses `nullable<PdfDestination&>`
 - `PdfAnnotationFileAttachment`:
-    * Setting/Getting filespec now uses `nullable<PdfFilespec&>`.
-- `PdfRef`, `PdfXRefStream`: Make the constructor internal
+    * Setting/Getting filespec now uses `nullable<PdfFilespec&>`
+- `PdfRef`, `PdfXRefStream`: Make the constructor internal, `PdfXRefStream` class final
 - `PdfSignature::PrepareForSigning()`: Make it internal
+- `PdfACtion` hierarchy: make all hierarchy constructors internals and leave classes final
+- `PdfField` hierarchy: make all hierarchy leave classes final
+- `PdfDataProvider`, `PdfDataContainer`: Make the classes internal
+- `PdfEncodingMap`, `PdfEncodingMapOneByte`, `PdfBuiltInEncoding`, `PdfPredefinedEncoding`, `PdfEncodingMapBase`: make the constructors internal
+- `PdfExtension`: Make the constructor internal and class final
+- `PdfFilter`: Make the constructor internal
+- `PdfFilterFactory`: Make class internal use only
+- `PdfFont`, `PdfFontSimple`, `PdfFontCID`, `PdfFontObject`: Make the constructor internal
+- `PdfFontType1`, `PdfFontType3`, `PdfFontTrueType`, `PdfFontCIDTrueType`, `PdfFontCIDType1`: Make the classes final
+- `PdfObjectInputStream`, `PdfObjectOutputStream`: Make the classes final
+- `PdfObjectStreamParser`: Make the class internal use only
+- `PdfWinAnsiEncoding`: Make class final
+- `PdfXObjectPostScript`: Make the class final
+- `PdfContents`: Make constructor internal and the class internal
+- `PdfCatalog`: Make the constructor internal
+- `PdfEncoding`: Make the class final
 
 ## 0.10.0 -> 0.10.1
 - `PdfParser::TakeEncrypt()` -> `PdfParser::GetEncrypt()` which now returns `std::shared_ptr`. This change was needed to address a vulnerability concern in #70. Although public, This method is considered to be infrastructural and not called often outside of PoDofo;
