@@ -1,7 +1,7 @@
 ## 0.10.1 -> 0.11.0
-- Removed PdfFontMetricsFreetype::FromBuffer()
-- Make PdfFontMetricsFreetype::FromMetrics() private (it's really an internal method)
-- Removed PdfFontTrueTypeSubset: it's an implementation detail and not to be exposed in the public API
+- Removed `PdfFontMetricsFreetype::FromBuffer()`
+- Make `PdfFontMetricsFreetype::FromMetrics()` private (it's really an internal method)
+- Removed `PdfFontTrueTypeSubset`: it's an implementation detail and not to be exposed in the public API
 - `PdfFilespec`:
     * Removed public constructors, moved construction to `PdfDocument::CreateFilespec()`
     * Moved setters to public methods instead of construction parameters. By default now just the `/UF` entry is set
@@ -36,12 +36,12 @@
 - `PdfFont`, `PdfFontSimple`, `PdfFontCID`, `PdfFontObject`: Make the constructor internal
 - `PdfFontType1`, `PdfFontType3`, `PdfFontTrueType`, `PdfFontCIDTrueType`, `PdfFontCIDType1`: Make the classes final
 - `PdfObjectInputStream`, `PdfObjectOutputStream`: Make the classes final
-- `PdfObjectStreamParser`: Make the class internal use only
-- `PdfWinAnsiEncoding`: Make class final
-- `PdfXObjectPostScript`: Make the class final
-- `PdfContents`: Make constructor internal and the class internal
-- `PdfCatalog`: Make the constructor internal
-- `PdfEncoding`: Make the class final
+- `PdfObjectStreamParser`: Made the class internal use only
+- `PdfWinAnsiEncoding`: Made the class final
+- `PdfXObjectPostScript`: Made the class final
+- `PdfContents`: Made the constructor internal and the class internal
+- `PdfCatalog`: Made the constructor internal
+- `PdfEncoding`: Made the class final, maked `ExportToFont()` internal
 
 ## 0.10.0 -> 0.10.1
 - `PdfParser::TakeEncrypt()` -> `PdfParser::GetEncrypt()` which now returns `std::shared_ptr`. This change was needed to address a vulnerability concern in #70. Although public, This method is considered to be infrastructural and not called often outside of PoDofo;
