@@ -1,4 +1,5 @@
 ## 0.10.1 -> 0.11.0
+- Removed PdfPage::SetPageWidth(), PdfPage::SetPageHeight(). Use SetRect(), SetMediaBox(), SetCropBox(), etc. instead
 - Removed `PdfFontMetricsFreetype::FromBuffer()`
 - Make `PdfFontMetricsFreetype::FromMetrics()` private (it's really an internal method)
 - Removed `PdfFontTrueTypeSubset`: it's an implementation detail and not to be exposed in the public API
