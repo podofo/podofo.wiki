@@ -1,4 +1,9 @@
 ## 0.10.1 -> 0.11.0
+- PdfCanvas: Rename GetStreamForAppending() -> GetOrCreateContentsStream()
+- PdfContents: Reset() is now parameterless. It was created to replace the stream. To achieve the same one can do GetStreamForAppending()
+and use move semantics on the stream
+- PdfContents: Rename GetStreamForAppending() -> CreateStreamForAppending()
+- PdfParserObject::HasStreamToParse() Make it protected virtual in PdfObject (it's unreliable to access it publicily)
 - Removed `PdfPage::SetPageWidth()`, `PdfPage::SetPageHeight()`. Use `SetRect()`, `SetMediaBox()`, `SetCropBox()`, etc. instead
 - Removed `PdfFontMetricsFreetype::FromBuffer()`
 - Make `PdfFontMetricsFreetype::FromMetrics()` private (it's really an internal method)
