@@ -1,4 +1,6 @@
 ## 0.10.1 -> 0.11.0
+- Renamed enum PdfColorSpace -> PdfColorSpaceType, PdfColorSpace is now a doc element.
+- PdfColor now it's used just to represent GrayScale, RGB, CMYK colors. Now PdfColorRaw is used to supply color components for other color spaces
 - PdfCanvas: Rename GetStreamForAppending() -> GetOrCreateContentsStream()
 - PdfContents: Reset() is now parameterless. It was created to replace the stream. To achieve the same one can do GetStreamForAppending()
 and use move semantics on the stream
