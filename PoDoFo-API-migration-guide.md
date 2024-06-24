@@ -1,11 +1,12 @@
 ## 0.10.1 -> 1.0.0
-- Renamed enum PdfColorSpace -> PdfColorSpaceType, PdfColorSpace is now a doc element.
-- PdfColor now it's used just to represent GrayScale, RGB, CMYK colors. Now PdfColorRaw is used to supply color components for other color spaces
-- PdfCanvas: Rename GetStreamForAppending() -> GetOrCreateContentsStream()
-- PdfContents: Reset() is now parameterless. It was created to replace the stream. To achieve the same one can do GetStreamForAppending()
+- Renamed `PdfNameTree` -> `PdfNameTrees`
+- Renamed enum `PdfColorSpace` -> `PdfColorSpaceType`, `PdfColorSpace` is now a doc element.
+- `PdfColor` now it's used just to represent GrayScale, RGB, CMYK colors. Now `PdfColorRaw` is used to supply color components for other color spaces
+- `PdfCanvas`: Rename `GetStreamForAppending()` -> `GetOrCreateContentsStream()`
+- `PdfContents`: `Reset()` is now parameterless. It was created to replace the stream. To achieve the same one can do GetStreamForAppending()
 and use move semantics on the stream
-- PdfContents: Rename GetStreamForAppending() -> CreateStreamForAppending()
-- PdfParserObject::HasStreamToParse() Make it protected virtual in PdfObject (it's unreliable to access it publicily)
+- `PdfContents`: Rename `GetStreamForAppending()` -> `CreateStreamForAppending()`
+- `PdfParserObject::HasStreamToParse()` Make it protected virtual in `PdfObject` (it's unreliable to access it publicly)
 - Removed `PdfPage::SetPageWidth()`, `PdfPage::SetPageHeight()`. Use `SetRect()`, `SetMediaBox()`, `SetCropBox()`, etc. instead
 - Removed `PdfFontMetricsFreetype::FromBuffer()`
 - Make `PdfFontMetricsFreetype::FromMetrics()` private (it's really an internal method)
