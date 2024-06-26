@@ -1,4 +1,6 @@
 ## 0.10.1 -> 1.0.0
+- Inverted parameters in `PdfDifferenceEncoding` constructor
+- Moved `PdfCMapEncoding::CreateFromObject` to `PdfEncodingMapFactory::ParseCMapEncoding`
 - Renamed `PdfNameTree` -> `PdfNameTrees`
 - Renamed enum `PdfColorSpace` -> `PdfColorSpaceType`, `PdfColorSpace` is now a doc element.
 - `PdfColor` now it's used just to represent GrayScale, RGB, CMYK colors. Now `PdfColorRaw` is used to supply color components for other color spaces
