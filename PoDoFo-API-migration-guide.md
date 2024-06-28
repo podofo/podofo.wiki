@@ -1,4 +1,6 @@
 ## 0.10.1 -> 1.0.0
+- `PdfFontManager::GetOrCreateFont(face)`, `PdfFontMetricsFreetype::CreateFromFace(face)`, `PdfFontMetrics::TryGetOrLoadFace(face)`, `PdfFontMetrics::GetOrLoadFace`: removed, exposing methods with `FT_Face` type may be dangerous in a public API because of possible mismatch of FreeType library version used by the API consumer and the version used in the PoDoFo compilation
+- `FreeTypeFacePtr`: Removed, it was just used in the implementation
 - Inverted parameters in `PdfDifferenceEncoding` constructor
 - Moved `PdfCMapEncoding::CreateFromObject` to `PdfEncodingMapFactory::ParseCMapEncoding`
 - Renamed `PdfNameTree` -> `PdfNameTrees`
