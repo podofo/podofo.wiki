@@ -1,4 +1,5 @@
 ## 0.10.1 -> 1.0.0
+- `PdfEncryptMD5Base`: Removed `GetMD5Binary`, `GetMD5String`. They are not supposed to be part of PDF library
 - `PdfWriter`,`PdfImmediateWriter`: Removed from public API, they were an implementation detail
 - `PdfFontManager::GetOrCreateFont(face)`, `PdfFontMetricsFreetype::CreateFromFace(face)`, `PdfFontMetrics::TryGetOrLoadFace(face)`, `PdfFontMetrics::GetOrLoadFace`: removed, exposing methods with `FT_Face` type may be dangerous in a public API because of possible mismatch of FreeType library version used by the API consumer and the version used in the PoDoFo compilation
 - `FreeTypeFacePtr`: Removed, it was just used in the implementation
