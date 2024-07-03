@@ -1,6 +1,6 @@
 ## 0.10.1 -> 1.0.0
 - PdfEncrypt:
-  * Renamed PdfEncryptAlgorithm::AESV3 -> PdfEncryptAlgorithm::AESV3R5
+  * Renamed `PdfEncryptAlgorithm::AESV3` -> `PdfEncryptAlgorithm::AESV3R5`
   * Removed `SetEnabledEncryptionAlgorithms()`: Disabling algorithms is not supported anymore
   * Removed `CreateFromEncrypt()`: Internal usage only
   * Removed `GetUserPassword()`, `GetOwnerPassword()`: sensitive content, one shouldn't be able to retrieve again after setting;
