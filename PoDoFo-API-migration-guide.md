@@ -1,10 +1,11 @@
 ## 0.10.1 -> 1.0.0
 - PdfEncrypt:
   * Removed `SetEnabledEncryptionAlgorithms()`: Disabling algorithms is not supported anymore
-  * Removed `GetUserPassword()`, `GetOwnerPassword()`: sensitive content;
-  * Removed `PdfAESV3Revision`: Implementation detail
+  * Removed `CreateFromEncrypt()`: Internal usage only
+  * Removed `GetUserPassword()`, `GetOwnerPassword()`: sensitive content, one shouldn't be able to retrieve again after setting;
+  * Removed `PdfAESV3Revision`: Internal usage only
   * Removed `PdfEncryptSHABase`: Not needed
-  * Removed `PdfEncryptAESBase`, `PdfEncryptRC4Base`: Implementation details
+  * Removed `PdfEncryptAESBase`, `PdfEncryptRC4Base`: Implementation details, moved to composition instead of multiple inheritance
   * Removed `PdfEncryptRC4`, `PdfEncryptAESV2`, `PdfEncryptAESV3` public constructors: Implementation details,
     instances are not supposed to be created by API users
   * `PdfEncryptMD5Base`: Removed `GetMD5Binary`, `GetMD5String`: They are not supposed to be part of a PDF library
