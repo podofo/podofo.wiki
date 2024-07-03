@@ -7,6 +7,7 @@
   * Removed `PdfAESV3Revision`: Internal usage only
   * Removed `PdfEncryptSHABase`: Not needed
   * Removed `PdfEncryptAESBase`, `PdfEncryptRC4Base`: Implementation details, moved to composition instead of multiple inheritance
+  * `PdfEncryptRC4`, `PdfEncryptAESV2`, `PdfEncryptAESV3` are now final
   * Removed `PdfEncryptRC4`, `PdfEncryptAESV2`, `PdfEncryptAESV3` public constructors: Implementation details,
     instances are not supposed to be created by API users
   * `PdfEncryptMD5Base`: Removed `GetMD5Binary`, `GetMD5String`: They are not supposed to be part of a PDF library
@@ -96,7 +97,7 @@ The following is an incomplete list of 0.9.8 -> 0.10.0 API modifications. Feel f
 - `PdfPage::GetAnnot()` and annotations methods are removed. Use `PdfPage::GetAnnots()` instead
 - `PdfWriteFlags` are now internal use, use `PdfSaveOptions` instead
 - `PdfXObject`, is now an abstract class. Refer to `PdfXObjectForm`
-- To create a `PdfXObjectForm`, use PdfDocument::CreateXObjectForm()`
+- To create a `PdfXObjectForm`, use `PdfDocument::CreateXObjectForm()`
 - `PdfAnnotation`, is now an abstract class. Refer to the full new hierarchy (`PdfAnnotationWidget`, `PdfAnnotationLink`, ...)
 - Renamed `PdfSignatureField` -> `PdfSignature`
 - Renamed `PdfTextField` -> `PdfTextBox`
