@@ -1,4 +1,5 @@
 ## 0.10.1 -> 1.0.0
+- `PdfParser`: Taken out of the public API, moved `GetMaxObjectCount`/`SetMaxObjectCount` to `PdfCommon`
 - PdfEncrypt:
   * Renamed `PdfEncryptAlgorithm::AESV3` -> `PdfEncryptAlgorithm::AESV3R5`
   * Removed `SetEnabledEncryptionAlgorithms()`: Disabling algorithms is not supported anymore
