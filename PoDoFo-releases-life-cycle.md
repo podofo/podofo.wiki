@@ -1,0 +1,10 @@
+# Introduction
+
+PoDoFo development is currently mostly run by the project [maintainer](https://github.com/ceztko), corroborated by a small community of developers that submits their contribution through GitHub pull requests. Part of the work on features is financed by contractors, wher release management, bug fixing of GitHub [issues](https://github.com/podofo/podofo/issues) and patches reviewing is most often done on a voluntarily base. Because the access to the source is not equal, as it often happens in small projects, conditions will be created so high quality contributions and sound ideas will get prioritized and receive a prompt feedback. As there's [no warranty](https://github.com/podofo/podofo/tree/master?tab=readme-ov-file#no-warranty), don't expect releases will be rushed to fix bugs, 0-day vulnerabilities or respond to CVE bulletins.
+
+## Software life cycle
+
+Because of limited time available, the high frequency/intensive development happens in the [master](https://github.com/podofo/podofo/tree/master) branch, with maintenance branches, such as [1.0.x](https://github.com/podofo/podofo/tree/1.0.x), [0.10.x](https://github.com/podofo/podofo/tree/0.10.x) or the legacy [0.9.x](https://github.com/podofo/podofo/tree/0.9.x) branch that have a slower development pace and are mostly limited to security and critical bugs fixes. Maintenance branches are guaranteed to be API/ABI stable, unless a more compelling reason to break those is determined. Work on `master` is tested automatically on [public](https://github.com/podofo/podofo/tree/master/test/unit) and private unit testing suites. Starting with 1.0.0 release,
+the code on `master` is also featuring a _protected_ API, meaning that API will stay stable with few possible exceptions that are:
+
+Point releases are published on ...
