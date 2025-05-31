@@ -6,13 +6,13 @@ PoDoFo development is currently mostly run by the project [maintainer](https://g
 
 Because of limited time available, the high frequency/intensive development happens in the [master](https://github.com/podofo/podofo/tree/master) branch, with maintenance branches, such as [1.0.x](https://github.com/podofo/podofo/tree/1.0.x), [0.10.x](https://github.com/podofo/podofo/tree/0.10.x) or the legacy [0.9.x](https://github.com/podofo/podofo/tree/0.9.x) branch that have a slower development pace and are mostly limited to security and critical bugs fixes. Maintenance branches are guaranteed to be API/ABI stable, unless a more compelling reason to break those is determined. Point releases are published on reaching of substantial improvements and goals, determined by the maintainer. At any given time, only a single `major.minor.x` release series is designated for Long Term Support (_LTS_), meaning that series will receive at least 2 years of critical support on its maintenance branch since the moment it is picked.
 
-Work on `master` is tested automatically on [public](https://github.com/podofo/podofo/tree/master/test/unit) and private unit testing suites. Starting with 1.0.0 release,
-the code on `master` is also featuring a _protected_ API, meaning that API will stay stable with limited circumstances where breakage may still happen that are:
-- Recently added code or code that didn't mature enough;
-- API that are semantically wrong or unrespectful of PDF specification;
+Work on `master` is tested automatically on [public](https://github.com/podofo/podofo/tree/master/test/unit) and private unit testing suites. Starting with 1.0.0 release, the code on `master` is also featuring a _protected_ API, meaning that API will stay stable with limited circumstances where breakage may still happen, namely:
+- recently added code or code that didn't mature enough;
+- rarely used/required methods/fields, at the discretion of the maintainer;
+- API that are semantically wrong or disrespectful of PDF specification;
 - API that by nature cause severe performance penalties; 
-- Protected methods for classes that have no public constructors.
+- protected methods for classes that have no public constructors.
 
 ## Current LTS series
 
-The current LTS series is [0.10.x](https://github.com/podofo/podofo/tree/0.10.x). Next LTS release will be picked on January 2026.
+The current LTS series is [0.10.x](https://github.com/podofo/podofo/tree/0.10.x). Next LTS release will be picked on autumn 2025, or early 2026.
